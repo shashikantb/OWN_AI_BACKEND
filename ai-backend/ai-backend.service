@@ -1,0 +1,23 @@
+[Unit]
+Description=Central AI Backend (FastAPI)
+After=network.target ollama.service
+
+[Service]
+# User running the application. Change to your user if not root.
+User=root
+WorkingDirectory=/opt/ai-backend
+# Path to uvicorn in your virtual environment
+ExecStart=/opt/ai-backend/venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4
+
+# Environment Variables
+Environment="API_KEY=your-secure-production-key-here"
+Environment="OLLAMA_BASE_URL=http://localhost:11434"
+# Add other env vars if needed
+# Environment="ANOTHER_VAR=value"
+
+# Restart policy
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
